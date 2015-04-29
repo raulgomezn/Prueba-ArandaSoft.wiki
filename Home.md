@@ -9,7 +9,7 @@ Prueba técnica.
 /*==============================================================*/
 /* Database name:  DBARANDA                                     */
 /* DBMS name:      Microsoft SQL Server 2008                    */
-/* Created on:     27/04/2015 9:38:27 p. m.                     */
+/* Created on:     28/04/2015 9:27:26 p. m.                     */
 /*==============================================================*/
 
 
@@ -32,7 +32,7 @@ create table PERMISO (
    IDPERMISO            int                  identity,
    IDROL                int                  null,
    NOMBRE               varchar(50)          not null,
-   HABILITADO           bit            not null,
+   HABILITADO           binary(1)            not null,
    constraint PK_PERMISO primary key nonclustered (IDPERMISO)
 )
 go
@@ -50,7 +50,6 @@ go
 /*==============================================================*/
 create table ROL (
    IDROL                int                  identity,
-   IDUSUARIO            int                  null,
    NOMBRE               varchar(50)          not null,
    constraint PK_ROL primary key nonclustered (IDROL)
 )
@@ -61,6 +60,7 @@ go
 /*==============================================================*/
 create table USUARIO (
    IDUSUARIO            int                  identity,
+   IDROL                int                  null,
    NOMBRE               varchar(50)          not null,
    DIRECCION            varchar(50)          not null,
    TELEFONO             varchar(50)          not null,
@@ -74,20 +74,21 @@ alter table PERMISO
       references ROL (IDROL)
 go
 
-alter table ROL
-   add constraint FK_ROL_ROL_USUAR_USUARIO foreign key (IDUSUARIO)
-      references USUARIO (IDUSUARIO)
+alter table USUARIO
+   add constraint FK_USUARIO_ROL_USUAR_ROL foreign key (IDROL)
+      references ROL (IDROL)
 go
-# INSERTS
-INSERT INTO Usuario (Nombre, Direccion, Telefono, Email) VALUES ('Raul', 'Calle 13', '12345', 'raul@hotmail.com');
-INSERT INTO Usuario (Nombre, Direccion, Telefono, Email) VALUES ('Leidy', 'Cra 15', '154545', 'raul.gomezn@hotmail.com');
-INSERT INTO Usuario (Nombre, Direccion, Telefono, Email) VALUES ('Katherine', 'Calle 106', '2313551', 'raul.gomezn@gmail.com');
-INSERT INTO Usuario (Nombre, Direccion, Telefono, Email) VALUES ('Julian', 'Cra 1', '97851', 'raul.gomezn@mail.com');
 
-INSERT INTO ROL (idUsuario, Nombre) VALUES (1,'Visitante');
-INSERT INTO Rol (idUsuario, Nombre) VALUES (2,'Usuario autenticado');
-INSERT INTO Rol (idUsuario, Nombre) VALUES (3,'Editor');
-INSERT INTO Rol (idUsuario, Nombre) VALUES (4,'Administrador');
+# INSERTS
+INSERT INTO ROL (Nombre) VALUES ('Visitante');
+INSERT INTO Rol (Nombre) VALUES ('Usuario autenticado');
+INSERT INTO Rol (Nombre) VALUES ('Editor');
+INSERT INTO Rol (Nombre) VALUES ('Administrador');
+
+INSERT INTO Usuario (IdRol, Nombre, Direccion, Telefono, Email) VALUES (1, 'Raul', 'Calle 13', '12345', 'raul@hotmail.com');
+INSERT INTO Usuario (IdRol, Nombre, Direccion, Telefono, Email) VALUES (2, 'Leidy', 'Cra 15', '154545', 'raul.gomezn@hotmail.com');
+INSERT INTO Usuario (IdRol, Nombre, Direccion, Telefono, Email) VALUES (3, 'Katherine', 'Calle 106', '2313551', 'raul.gomezn@gmail.com');
+INSERT INTO Usuario (IdRol, Nombre, Direccion, Telefono, Email) VALUES (4, 'Julian', 'Cra 1', '97851', 'raul.gomezn@mail.com');
 
 INSERT INTO Permiso (Nombre, Habilitado, IdRol) VALUES ('Leer', 1, 1);
 INSERT INTO Permiso (Nombre, Habilitado, IdRol) VALUES ('Buscar', 1, 1);
@@ -102,5 +103,3 @@ INSERT INTO Permiso (Nombre, Habilitado, IdRol) VALUES ('Buscar', 1, 4);
 INSERT INTO Permiso (Nombre, Habilitado, IdRol) VALUES ('Borrar Comentario', 1, 4);
 INSERT INTO Permiso (Nombre, Habilitado, IdRol) VALUES ('Crear usuario', 1, 4);
 INSERT INTO Permiso (Nombre, Habilitado, IdRol) VALUES ('Eliminar usuario', 1, 4);
-
-
