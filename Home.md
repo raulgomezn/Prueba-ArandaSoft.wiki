@@ -1,8 +1,10 @@
 # Welcome to the Prueba-ArandaSoft wiki!
 Prueba técnica.
 
+# Print funcionando
+![re](http://sim1.subirimagenes.net/img/2015/04/29/150429060625476344.png)
 # Modelo E-R
-![modelo](http://sim1.subirimagenes.net/img/2015/04/28/150428124333475514.png)
+![modelo](http://sim1.subirimagenes.net/img/2015/04/29/150429060624476343.png)
 
 
 # Script DB
